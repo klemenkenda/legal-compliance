@@ -9,6 +9,11 @@ metadata:
 
 # Compliance review
 
+Read bundled base documents first with `search_local_documents` and `read_local_document`.
+Use the online steps below for missing documents or explicit current-validity checks. A saved copy
+is a snapshot: cite its version and label current validity `[not verified]` unless checked online.
+For live EU checks pass `source="online"` to `eurlex_lookup` / `eurlex_get_text`.
+
 Load `legal-research-method` first; load each topic skill when its area turns out to be relevant.
 
 ## 1. Scope (ask in one message if not given)

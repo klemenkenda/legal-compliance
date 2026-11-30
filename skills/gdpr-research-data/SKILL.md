@@ -9,6 +9,11 @@ metadata:
 
 # GDPR and ZVOP-2 for research and product data
 
+Read bundled base documents first with `search_local_documents` and `read_local_document`.
+Use the online steps below for missing documents or explicit current-validity checks. A saved copy
+is a snapshot: cite its version and label current validity `[not verified]` unless checked online.
+For live EU checks pass `source="online"` to `eurlex_lookup` / `eurlex_get_text`.
+
 Load `legal-research-method` first. Acts: GDPR `32016R0679`; ZVOP-2 `ZAKO7959` (Ur. l. RS 163/22).
 Note the pending Digital Omnibus proposal `52025PC0837` would amend the GDPR - it is a **proposal**;
 check its status before mentioning it and never apply it as law.

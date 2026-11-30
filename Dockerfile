@@ -7,6 +7,7 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
 COPY skills/ ./skills/
+COPY resources/ ./resources/
 RUN pip install --no-cache-dir . && useradd --uid 10001 --create-home toolkit
 USER toolkit
 EXPOSE 8000

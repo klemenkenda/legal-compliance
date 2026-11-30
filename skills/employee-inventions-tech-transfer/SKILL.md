@@ -9,6 +9,11 @@ metadata:
 
 # Employee inventions and technology transfer
 
+Read bundled base documents first with `search_local_documents` and `read_local_document`.
+Use the online steps below for missing documents or explicit current-validity checks. A saved copy
+is a snapshot: cite its version and label current validity `[not verified]` unless checked online.
+For live EU checks pass `source="online"` to `eurlex_lookup` / `eurlex_get_text`.
+
 Load `legal-research-method` first. Acts: ZPILDR (look up: `pisrs_find_acts("ZPILDR")`), ZIL-1 `ZAKO1668`,
 ZASP `ZAKO403`, ZPosS `ZAKO7758`, ZZrID `ZAKO7733` (77. člen refers to remuneration of inventors under the
 employee-inventions law).

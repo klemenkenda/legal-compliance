@@ -6,5 +6,7 @@
 !src/**
 !skills/
 !skills/**
+!resources/
+!resources/**
 **/__pycache__/
 **/*.pyc

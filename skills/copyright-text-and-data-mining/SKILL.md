@@ -9,6 +9,11 @@ metadata:
 
 # Copyright and text and data mining
 
+Read bundled base documents first with `search_local_documents` and `read_local_document`.
+Use the online steps below for missing documents or explicit current-validity checks. A saved copy
+is a snapshot: cite its version and label current validity `[not verified]` unless checked online.
+For live EU checks pass `source="online"` to `eurlex_lookup` / `eurlex_get_text`.
+
 Load `legal-research-method` first. Acts: DSM Directive `32019L0790`; InfoSoc `32001L0029`;
 Database Directive `31996L0009`; ZASP `ZAKO403`.
 

@@ -12,6 +12,8 @@ Rules for you during setup:
 - Ask for all missing inputs in **one** message, then proceed without further questions unless a step fails.
 - Never ask the user to paste an API key or password into the chat.
 - Change only the entries this toolkit owns. Never remove or rewrite other MCP servers or rules.
+- Prefer bundled repository documents for base laws and guidance. Online tools are for missing
+  documents or explicit current-validity checks; saved copies do not prove current validity.
 - Re-running setup must be safe: detect what already exists and update it in place.
 
 ## Before you start: inputs
@@ -90,11 +92,15 @@ Pre-fetch the package so the first agent start is fast:
 `uv tool install --force git+https://github.com/klemenkenda/legal-compliance` (optional). Then ask the user to
 reload the agent window / restart the session so it picks up the server, and call:
 
-1. `toolkit_status` -> lists skills; shows whether the PISRS key is configured.
-2. `search_documentation("is our chatbot high-risk under the AI Act")` -> top result `eu-ai-act`.
-3. `eurlex_lookup("32024R1689")` -> `found: true` and a `latest_consolidated_version`.
-4. If the key is set: `pisrs_get_act("ZAKO7733")` -> ZZrID in `register-predpisov`.
-   Without a key: `pisrs_code_lists()` -> a list (public endpoint).
+1. `toolkit_status` -> lists skills, a nonzero `local_documents` count and PISRS key status.
+2. `search_documentation("is our chatbot high-risk under the AI Act")` -> top skill `eu-ai-act`.
+3. `search_local_documents("32016R0679")` -> the bundled GDPR document.
+4. `read_local_document("32016R0679", article="6")` -> `found: true` and source text, offline.
+5. `read_local_document("ZAKO7959", article="68")` -> bundled ZVOP-2 text, no API key required.
+
+Online checks are optional: use `eurlex_lookup("32024R1689", source="online")` for current validity,
+and `pisrs_get_act("ZAKO7733")` when the key is set. Do not require online access to read bundled laws.
+For an existing installation, refresh the uvx package cache (`uvx --refresh --from git+https://github.com/klemenkenda/legal-compliance legal-compliance-mcp`) before restarting the agent.
 
 If you cannot call MCP tools before a restart, tell the user to restart and then run "verify the Legal
 Compliance Toolkit" - and do Steps 6-7 now.

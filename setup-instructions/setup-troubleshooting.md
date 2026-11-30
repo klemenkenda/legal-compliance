@@ -29,6 +29,14 @@
 
 ## Step 5: Verify
 
+- `local_documents` is zero or bundled files are missing: update the package and restart the agent.
+  Wheels and Docker images must include `resources/`. `LEGAL_RESOURCES_DIR` can point to a complete
+  repository `resources/` folder containing `_download_log.json` and its document files.
+- Article/annex not found in a PDF: use `read_local_document` without a heading and paginate the
+  text. Images/scans may need visual inspection or OCR; do not infer their content from filenames.
+- Existing users still see online-first behavior: refresh the uvx package cache, rerun setup to
+  replace the toolkit's marked rules block, and restart the agent. Saved copies do not verify current law.
+
 - Tools not visible: the agent loads MCP servers at start. Reload the window (VS Code: *Developer:
   Reload Window*) or start a new Claude Code session; in VS Code, check *MCP: List Servers* and the
   server's output log.

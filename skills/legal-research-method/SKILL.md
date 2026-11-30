@@ -2,7 +2,7 @@
 name: legal-research-method
 description: How to find, read, date and cite Slovenian (PISRS) and EU (CELLAR/EUR-Lex) law with the legal-compliance MCP tools. Load this FIRST for any question whose answer depends on what a law says, before the topic skill. Applies when the user asks what a regulation requires, whether an act is valid or amended, which article applies, or asks for a citation. NOT a substitute for the topic skills (eu-ai-act, gdpr-research-data, ...) - load the matching one next.
 metadata:
-  version: "1"
+  version: "2"
   jurisdiction: SI, EU
   sources_checked: "2026-11-26"
 ---
@@ -14,24 +14,27 @@ Every statement about what the law says must come from a text you retrieved in t
 
 ## Workflow
 
-1. **Identify the act.** Use the identifier table in `references/identifiers.md`. If the act is not
-   there:
-   - EU: `eurlex_search(query, act_types=["R","L"], year_from=...)` - title words, all must match.
-   - SI: `pisrs_find_acts("ZVOP-2")` or title words (`"varstvu osebnih podatkov"`). Diacritics do not matter.
-2. **Check validity and amendments before reading.**
-   - EU: `eurlex_lookup(celex)` -> `in_force`, `amended_by`, `latest_consolidated_version`.
-   - SI: `pisrs_get_act(moped_id)` -> collection (valid / in preparation / invalid), `posegiVPredpis`
-     (amending acts), dates of entry into force and application, EVA/SOP/EPA.
-3. **Read the current wording of the specific provision.**
-   - EU: `eurlex_get_text(latest_consolidated_version, article="5")`. If an amending act is newer than
-     the latest consolidated version, also read the amending act's article that changes the provision.
-   - SI: `pisrs_consolidated_texts(eva=...)` -> newest NPB `id` -> `pisrs_get_text(id, article="68")`.
-   - Request one article or annex at a time; use `offset` / `next_offset` for long ones.
-4. **Check application dates, not only entry into force.** Many EU acts apply in stages
-   (AI Act Art. 113, CRA Art. 71, Data Act Art. 50). State which date applies to the user's case.
-5. **Check the Slovenian layer for EU acts.** Regulations often need a national implementing act
-   (supervisory authority, fines, procedures); directives need transposition.
-   `pisrs_eu_acts(celex=...)` lists the Slovenian acts linked to an EU act.
+1. **Find the bundled source first.** Use `search_local_documents` with the title, abbreviation,
+   CELEX or PISRS id. This searches base laws and guidance saved in the repository. Use
+   `references/identifiers.md` to choose exact identifiers.
+2. **Read the saved document.** Call `read_local_document(path_or_identifier, article="...")`.
+   PDF, DOCX and Markdown work offline without a PISRS key. Request an article/annex or paginate
+   with `offset` / `next_offset`. If a PDF heading cannot be extracted, read the full text in chunks.
+   For EU text, `eurlex_get_text` also prefers bundled copies. Use an exact consolidated CELEX;
+   do not silently substitute the original act for a consolidated version or another language.
+3. **State the version and limits.** Cite the saved document's title, identifier, provision and
+   repository/official link. A saved copy is a snapshot, not evidence of current validity. Do not
+   describe it as current or the latest version without a live check. Label current validity
+   `[not verified]` when relying on the bundle alone.
+4. **Use online sources when needed.** For missing documents or an explicit current-validity check:
+   - EU: `eurlex_search(...)`, `eurlex_lookup(celex, source="online")` for validity/amendments,
+     and `eurlex_get_text(celex, source="online", article="...")` for updated wording.
+   - SI: `pisrs_find_acts`, `pisrs_get_act`, `pisrs_consolidated_texts` and `pisrs_get_text` for
+     current register metadata and NPB; `pisrs_eu_acts` for linked implementing acts.
+   The `latest_bundled_consolidated_version` field identifies only the newest copy in the bundle;
+   it does not replace the live `latest_consolidated_version` field.
+5. **Check application dates in the text**, including phased application, and distinguish official
+   publications, unofficial consolidations, guidance and proposals.
 6. **Cite** using `references/citation-format.md`.
 
 ## Rules for reading sources
@@ -49,8 +52,8 @@ Every statement about what the law says must come from a text you retrieved in t
 ## When tools fail
 
 - `PISRS API key missing`: tell the user once how to get a key (see `toolkit_status`), then continue with
-  public links `https://pisrs.si/pregledPredpisa?id=<mopedID>` and mark Slovenian findings
-  "not retrieved - verify".
+  bundled Slovenian documents using `search_local_documents` / `read_local_document`. Only mark
+  source text unverified when it could not be read; mark current validity unverified without a live check.
 - CELLAR timeout: retry once with `article=` set; otherwise give the EUR-Lex link and mark the finding
   unverified.
 - Never fill a gap from memory without labelling it "from memory, not verified against the source".

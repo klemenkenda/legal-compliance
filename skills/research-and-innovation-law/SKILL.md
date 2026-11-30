@@ -9,6 +9,11 @@ metadata:
 
 # Research and innovation law
 
+Read bundled base documents first with `search_local_documents` and `read_local_document`.
+Use the online steps below for missing documents or explicit current-validity checks. A saved copy
+is a snapshot: cite its version and label current validity `[not verified]` unless checked online.
+For live EU checks pass `source="online"` to `eurlex_lookup` / `eurlex_get_text`.
+
 Load `legal-research-method` first. ZZrID `ZAKO7733` (Ur. l. RS 186/21, check amendments with
 `pisrs_get_act`). Horizon Europe Regulation `32021R0695`.
 

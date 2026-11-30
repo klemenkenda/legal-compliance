@@ -28,3 +28,5 @@ legal-compliance-deploy.tar.gz
 .DS_Store
 Thumbs.db
 .publish-test-tmp/
+
+.local-doc-test-tmp/

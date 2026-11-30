@@ -21,6 +21,24 @@ Jurisdictions: SI, EU
 Role: researcher
 ```
 
+## Bundled documents first
+
+Installations include the base documents in `resources/` (PDF, DOCX and Markdown), including EU and
+Slovenian laws and official guidance. After loading a skill, use `search_local_documents("GDPR")`
+and `read_local_document("32016R0679", article="6")`. Slovenian texts can be read with a PISRS id,
+e.g. `read_local_document("ZAKO7959", article="68")`, without an API key. Search matches titles,
+filenames and identifiers, not the full text. Images/archives have repository links for inspection.
+
+`eurlex_search` searches bundled EU acts first; `eurlex_lookup` and `eurlex_get_text` prefer exact bundled identifiers in the requested language
+(English for bundled CELEX documents), with online fallback when missing. Set `source="online"`
+for an explicit CELLAR check. PISRS register tools remain online for current metadata/amendments.
+Saved documents are snapshots; their current validity is **not verified**. Cite the saved version
+and check online when current validity is required. Use `LEGAL_RESOURCES_DIR` to override the bundle.
+The complete source-document bundle is included in the installed wheel and Docker image.
+
+Existing users: refresh the installed package (`uvx --refresh --from git+https://github.com/klemenkenda/legal-compliance legal-compliance-mcp`), rerun the setup prompt to
+update the toolkit rules, and restart the agent. Existing sessions do not pick up code/rules updates.
+
 ## What you get
 
 | Piece | Where | Purpose |

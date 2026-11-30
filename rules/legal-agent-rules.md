@@ -10,10 +10,12 @@ CRA, Slovenian or EU acts in general):
 1. Call `search_documentation` of the `legal-compliance` MCP server with the task description
    (topic `agent_skills`) and load the best match with `retrieve_skill`. Load `legal-research-method`
    first if you have not in this session.
-2. Read the source text with the `eurlex_*` and `pisrs_*` tools before you state what it says.
-   Do this even when you believe you know the answer: law changes, and training data is out of date.
-3. Check validity, amendments and application dates. Compare dates with today's date, not your
-   training cutoff.
+2. Search `search_local_documents` and read `read_local_document` before stating what a source says.
+   Prefer bundled repository copies of base laws and guidance; no key or network is needed.
+3. Cite the saved version. Repository copies do not prove current validity. Use online tools only
+   for missing documents or explicit current-validity checks; otherwise label validity `[not verified]`.
+   Pass `source="online"` to `eurlex_lookup` / `eurlex_get_text` to force CELLAR. Check application
+   dates in the saved text, and compare them with today's date.
 
 **Cite.** Every legal statement names the act (abbreviation and CELEX or PISRS id), the article and
 paragraph, and the version you read (consolidated version CELEX or NPB date).
