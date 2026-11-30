@@ -88,20 +88,6 @@ Set `PISRS_API_KEY` for the PISRS tools. `LEGAL_SKILLS_DIR` overrides the skills
 
 See [PLAN.md](PLAN.md) for design and roadmap and [CONTRIBUTING.md](CONTRIBUTING.md) for how to write skills.
 
-## Docker on Atena
-
-From a checkout on `atena.ijs.si`, run `bash tools/deploy-atena.sh`. This builds the image,
-selects an unused TCP port in 5001–5010, and starts `legal-compliance` with automatic restart.
-It refuses to replace an existing container. The Streamable HTTP MCP endpoint is `/mcp`;
-`/health` is the container health endpoint. The original stdio entry point remains available.
-
-Optionally put `PISRS_API_KEY=...` in a private `.env.atena` file on the server before deployment.
-The Docker build excludes that file. `LEGAL_BIND_ADDRESS` controls the published interface
-(default `0.0.0.0`). For access through an HTTPS reverse proxy, set `LEGAL_ALLOWED_HOSTS`
-and, if needed, `LEGAL_ALLOWED_ORIGINS` in `.env.atena` to the proxy's hostname and origins.
-The deployment script prints an HTTP address; HTTPS and external reachability must be
-configured and verified separately before using it as a ChatGPT web connection.
-
 ## Disclaimer
 
 Output produced with this toolkit is legal information, not legal advice. PISRS itself states that its
