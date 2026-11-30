@@ -1,0 +1,30 @@
+# Local Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local review work and deployment archives
+.review*/
+legal-compliance-deploy.tar.gz
+
+# Local credentials and machine configuration
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+*.pem
+*.key
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.publish-test-tmp/

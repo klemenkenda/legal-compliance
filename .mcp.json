@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "legal-compliance": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/klemenkenda/legal-compliance", "legal-compliance-mcp"],
+      "env": {
+        "PISRS_API_KEY": "${PISRS_API_KEY}"
+      }
+    }
+  }
+}

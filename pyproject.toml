@@ -1,0 +1,33 @@
+[project]
+name = "legal-compliance-mcp"
+version = "0.1.0"
+description = "MCP server and agent skills that ground AI agents in Slovenian (PISRS) and EU (EUR-Lex/CELLAR) legal sources."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "E3, Jozef Stefan Institute" }]
+dependencies = [
+    "mcp>=1.2,<2",  # server.py uses FastMCP, renamed in mcp 2.x
+    "httpx>=0.27",
+]
+
+[project.scripts]
+legal-compliance-mcp = "legal_compliance_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/legal_compliance_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "legal_compliance_mcp/_skills"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls real PISRS / CELLAR endpoints (deselect with -m 'not live')"]

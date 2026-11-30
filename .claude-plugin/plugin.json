@@ -1,0 +1,11 @@
+{
+  "name": "legal-compliance",
+  "version": "0.1.0",
+  "description": "Grounds the agent in Slovenian (PISRS) and EU (CELLAR/EUR-Lex) legal sources: MCP server plus skills for the AI Act, GDPR/ZVOP-2, copyright/TDM, research and IP law, EU data law, NIS2/CRA and compliance reviews.",
+  "author": { "name": "E3, Jozef Stefan Institute" },
+  "homepage": "https://github.com/klemenkenda/legal-compliance",
+  "repository": "https://github.com/klemenkenda/legal-compliance",
+  "keywords": ["legal", "compliance", "ai-act", "gdpr", "pisrs", "eur-lex", "slovenia"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

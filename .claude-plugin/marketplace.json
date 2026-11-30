@@ -1,0 +1,11 @@
+{
+  "name": "legal-compliance",
+  "owner": { "name": "E3, Jozef Stefan Institute" },
+  "plugins": [
+    {
+      "name": "legal-compliance",
+      "source": "./",
+      "description": "Slovenian and EU law lookups (PISRS, CELLAR) and compliance skills for research-to-market work."
+    }
+  ]
+}

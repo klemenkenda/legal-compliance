@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!pyproject.toml
+!README.md
+!src/
+!src/**
+!skills/
+!skills/**
+**/__pycache__/
+**/*.pyc
