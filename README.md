@@ -19,7 +19,16 @@ https://raw.githubusercontent.com/klemenkenda/legal-compliance/refs/heads/main/s
 
 Jurisdictions: SI, EU
 Role: researcher
+PISRS API key: auto (check PISRS_API_KEY; never ask me to paste the key into chat)
 ```
+
+**After setup, restart your agent/session** so it loads the MCP server. If you added or changed
+`PISRS_API_KEY`, fully quit and reopen the host app (ChatGPT desktop or your IDE), or open a fresh
+terminal for a terminal agent. Then ask: **"Verify the Legal Compliance Toolkit."**
+
+The key is optional for bundled documents. See [PISRS API key setup](LEGAL-MCP-PROMPT.md#optional-configure-a-pisrs-api-key)
+for how to request a key, save it as an environment variable, forward it to the server, and verify access.
+Never put the actual key in the prompt or chat.
 
 ## Bundled documents first
 

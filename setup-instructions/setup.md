@@ -24,7 +24,7 @@ From the user's prompt, take:
 | --- | --- | --- |
 | Jurisdictions | `SI`, `EU` | `SI, EU` |
 | Role | `researcher`, `developer`, `legal`, `dpo`, `tto` | `researcher` |
-| PISRS API key | `yes` (already in `PISRS_API_KEY`) / `no` | check the environment |
+| PISRS API key | `auto` (check `PISRS_API_KEY`) / `yes` (already configured) / `no` | `auto` |
 
 Also determine the scope: **project** (current repository, default) or **user** (all projects). Ask only
 if the user's prompt implies something unusual.
@@ -50,15 +50,24 @@ Success: `uv --version` prints a version. Troubleshooting: [#step-2-uv](setup-tr
 
 ## Step 3: PISRS API access
 
-The Slovenian tools need a free API key from Služba Vlade RS za zakonodajo. Check whether
-`PISRS_API_KEY` is set in the user's environment (do not print its value).
+Live Slovenian register and text requests need a free API key from Slu?ba Vlade RS za zakonodajo.
+Bundled Slovenian documents do not. Check whether `PISRS_API_KEY` is nonempty in the current process
+without printing its value. On Windows, if it is missing in this process, also check whether a user
+variable is saved; report that a full host-app restart is needed if the app has not inherited it yet.
+Treat `auto` as this check, and `yes` as a request to confirm the variable is actually available.
 
-- Set: continue.
-- Not set: tell the user, in one short paragraph, how to request one: open <https://pisrs.si/swagger>,
-  section *Zahtevek za dostop*, `POST /api-access/request-access` with their e-mail and organisation; the
-  key arrives by e-mail; then set it as a user environment variable
-  (Windows: `setx PISRS_API_KEY "<key>"`; macOS/Linux: add `export PISRS_API_KEY=...` to the shell profile).
-  Continue the setup - EU tools, skills and PISRS code lists work without a key.
+- Key present in the current process: configure forwarding in Step 4 and continue.
+- Key absent or user chose `no`: continue setup without live PISRS access. Link to the
+  [exact key setup instructions](../LEGAL-MCP-PROMPT.md#optional-configure-a-pisrs-api-key).
+  Explain that they can request a key at <https://pisrs.si/swagger> using
+  `POST /api-access/request-access` with `email` and `organizacija`, then save the emailed key as the
+  user environment variable `PISRS_API_KEY`. Do not ask them to paste the key into chat or write its
+  value into repository/configuration files.
+- On Windows, recommend **Edit environment variables for your account > User variables > New**;
+  name `PISRS_API_KEY`, value the actual key without quotes or a `Bearer` prefix. On macOS/Linux,
+  follow the shell-profile instructions in the link and launch the agent from that shell.
+- After a key is added or changed, require a full restart of the host application (ChatGPT desktop,
+  IDE, or terminal agent from a fresh terminal), not just a new chat in an existing process.
 
 Success: you know whether the key is present. Troubleshooting: [#step-3-pisrs](setup-troubleshooting.md#step-3-pisrs).
 
@@ -90,7 +99,9 @@ Troubleshooting: [#step-4-mcp](setup-troubleshooting.md#step-4-mcp).
 
 Pre-fetch the package so the first agent start is fast:
 `uv tool install --force git+https://github.com/klemenkenda/legal-compliance` (optional). Then ask the user to
-reload the agent window / restart the session so it picks up the server, and call:
+restart the agent/session so it picks up the server. If an environment variable was added or changed,
+fully quit and reopen the host application (or launch the terminal agent from a fresh terminal). A new
+chat in the same running app may retain the old environment. After restart, call:
 
 1. `toolkit_status` -> lists skills, a nonzero `local_documents` count and PISRS key status.
 2. `search_documentation("is our chatbot high-risk under the AI Act")` -> top skill `eu-ai-act`.
@@ -99,7 +110,8 @@ reload the agent window / restart the session so it picks up the server, and cal
 5. `read_local_document("ZAKO7959", article="68")` -> bundled ZVOP-2 text, no API key required.
 
 Online checks are optional: use `eurlex_lookup("32024R1689", source="online")` for current validity,
-and `pisrs_get_act("ZAKO7733")` when the key is set. Do not require online access to read bundled laws.
+and `pisrs_get_act("ZAKO7733")` when the key is set. A true `pisrs_api_key_configured` status means
+the server received a key; only a successful live request confirms the key is accepted. Do not require online access to read bundled laws.
 For an existing installation, refresh the installed package and its cache (`uv tool install --force --reinstall git+https://github.com/klemenkenda/legal-compliance`) before restarting the agent.
 
 If you cannot call MCP tools before a restart, tell the user to restart and then run "verify the Legal
