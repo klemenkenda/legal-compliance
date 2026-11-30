@@ -100,7 +100,7 @@ reload the agent window / restart the session so it picks up the server, and cal
 
 Online checks are optional: use `eurlex_lookup("32024R1689", source="online")` for current validity,
 and `pisrs_get_act("ZAKO7733")` when the key is set. Do not require online access to read bundled laws.
-For an existing installation, refresh the uvx package cache (`uvx --refresh --from git+https://github.com/klemenkenda/legal-compliance legal-compliance-mcp`) before restarting the agent.
+For an existing installation, refresh the installed package and its cache (`uv tool install --force --reinstall git+https://github.com/klemenkenda/legal-compliance`) before restarting the agent.
 
 If you cannot call MCP tools before a restart, tell the user to restart and then run "verify the Legal
 Compliance Toolkit" - and do Steps 6-7 now.

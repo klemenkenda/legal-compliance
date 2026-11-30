@@ -36,7 +36,7 @@ Saved documents are snapshots; their current validity is **not verified**. Cite 
 and check online when current validity is required. Use `LEGAL_RESOURCES_DIR` to override the bundle.
 The complete source-document bundle is included in the installed wheel and Docker image.
 
-Existing users: refresh the installed package (`uvx --refresh --from git+https://github.com/klemenkenda/legal-compliance legal-compliance-mcp`), rerun the setup prompt to
+Existing users: refresh the installed package (`uv tool install --force --reinstall git+https://github.com/klemenkenda/legal-compliance`), rerun the setup prompt to
 update the toolkit rules, and restart the agent. Existing sessions do not pick up code/rules updates.
 
 ## What you get
